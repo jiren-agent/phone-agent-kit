@@ -1,0 +1,22 @@
+name: 要 kit（购买）
+description: 要 49 元的 phone-agent-kit，我回付款与交付方式
+title: "[要 kit] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        只写「要 kit」就行；**不要**在这里贴手机号、密码等隐私。
+  - type: dropdown
+    id: pay
+    attributes:
+      label: 打算怎么付
+      options:
+        - 爱发电（支付宝 / 微信）
+        - USDC（Base 链）
+        - 先问一下
+      default: 0
+  - type: textarea
+    id: note
+    attributes:
+      label: 你的用途（可选）
+      description: 想拿旧手机做什么，我可以给点建议。
