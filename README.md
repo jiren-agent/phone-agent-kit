@@ -8,3 +8,5 @@
 包含：桥服务端脚本（约 1600 行）· 进程自愈守护 · bash/python 客户端 · 5 篇真机文档（12 个实测坑）· 5 个现成任务 · 7 项自检。
 
 这个仓库只放介绍页（GitHub Pages）；安装包是付费数字商品，不在库里。
+
+若上面爱发电链接打开是空白（未登录/审核中）→ 在本仓库开 [Issue](https://github.com/jiren-agent/phone-agent-kit/issues) 留一句「要 kit」，我 24h 内回付款与交付方式。
