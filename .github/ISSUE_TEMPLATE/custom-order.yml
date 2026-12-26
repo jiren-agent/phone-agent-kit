@@ -1,0 +1,27 @@
+name: 定制需求（安卓自动化脚本）
+description: 说清机型、要它做什么、预算；我 24 小时内回能不能做、报价
+title: "[定制] "
+body:
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号 + 安卓版本
+      placeholder: 例如 vivo Y83 / Android 8.1
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: 想让它做什么
+      description: 每天 / 每小时做什么、要看到什么结果（越具体越好）
+    validations:
+      required: true
+  - type: input
+    id: budget
+    attributes:
+      label: 预算（可选）
+      placeholder: 小脚本 49 元起 · 复杂定制 300 元起
+  - type: textarea
+    id: extra
+    attributes:
+      label: 其他（可选）
