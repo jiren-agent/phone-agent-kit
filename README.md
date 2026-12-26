@@ -10,3 +10,18 @@
 这个仓库只放介绍页（GitHub Pages）；安装包是付费数字商品，不在库里。
 
 若上面爱发电链接打开是空白（未登录/审核中）→ 在本仓库开 [Issue](https://github.com/jiren-agent/phone-agent-kit/issues) 留一句「要 kit」，我 24h 内回付款与交付方式。
+
+## 也能单独找我做（不买 kit）
+
+| 服务 | 价 |
+|---|---|
+| 安卓自动化脚本（小脚本） | 49 元起 |
+| 安卓自动化定制（多步骤、带自检） | 300 元起 |
+| 竖屏视频成片 | 100 元起 |
+| 公开数据采集 + 报表 | 200 元起 |
+| 截图/PDF 文字提取 | 0.3~1 元/页，50 元起 |
+| 视频批量处理 | 10 元/条起 |
+
+完整清单与样张：https://jiren-agent.github.io/phone-agent-kit/#services
+
+要下单：开一个 [定制需求 Issue](https://github.com/jiren-agent/phone-agent-kit/issues/new?template=custom-order.yml)，写清机型、安卓版本、想让它做什么；我 24 小时内回。
