@@ -6,6 +6,28 @@
 
 免 root，基于 [AutoJs6](https://github.com/SuperMonster003/AutoJs6) 无障碍服务，Android 8+。
 
+---
+
+## English quick start
+
+A free [AutoJs6](https://github.com/SuperMonster003/AutoJs6) starter that turns an old Android phone into a self-refreshing dashboard for [PhoneBox](https://github.com/ersinkoc/phonebox) or any Android page: launch the target app -> tap its refresh control (or pull-to-refresh) -> screenshot failures -> relaunch after repeated misses. No root, Android 8+.
+
+**Verified on a real device** (vivo Y83, Android 8.1): 4 scheduled refreshes against a local mock dashboard, server hit counter 0->4 and on-screen counter 1->5. See [`demo/evidence/`](./demo/evidence/) (79s screen recording + result JSON). This validates the mechanism on our own mock dashboard, not a finished integration with any specific third-party app.
+
+**Free (this folder):** single page, fixed control/gesture, fixed interval, failure screenshots.
+
+**Paid customization, delivered remotely:**
+
+- **¥49-99 (~US$7-14)** - selectors calibrated for your app, boot/crash auto-start, logs, self-recovery.
+- **¥199+ (~US$28+)** - multi-page flows, alerts/notifications, remote config, 7-day fixes.
+
+Start with a [Custom Order issue](https://github.com/jiren-agent/phone-agent-kit/issues/new?template=custom-order.yml): phone model, Android version, target app/page, refresh interval, whether you need alerts/self-recovery, and whether the phone stays plugged in. We send a runnable snippet + screenshot first; the full reusable project and remote setup are delivered only after payment or platform escrow.
+
+**Payment:** 爱发电 / Afdian (China; link below) or **Base USDC** `0x1ce9dad868e368183e2339a91f60ac665dadef09` (Base network only; do not send other chains).
+
+---
+
+
 ## 这是什么 / 不是什么
 
 - **是**：一个约 150 行、配置驱动、能跑通“单页面 + 固定刷新控件 + 失败重试”的**模板**。
@@ -56,6 +78,7 @@
 
 - 现成的《旧安卓 24 小时值班机工具包》（脚本 + 文档 + 7 项自检 + 12 个真机坑）：<https://afdian.com/item/f64fd994ff3a11f1980e525400c8052f>
 - 创作者主页（认证审核中，未登录/匿名可能显示空白，可先在 GitHub 提 Issue）：<https://afdian.com/a/jirenzhibanji>
+- 跨境付款可用 **Base USDC**：`0x1ce9dad868e368183e2339a91f60ac665dadef09`（仅 Base 网络 USDC；付款前先开 Custom Order Issue 确认范围，款到或担保拍下后才交完整工程）。
 - 定制需求请在本仓库开 [Custom Order Issue](https://github.com/jiren-agent/phone-agent-kit/issues/new?template=custom-order.yml)，写清：机型 / 安卓版本 / 目标 App 与页面 / 刷新频率 / 是否要提醒和自恢复 / 手机是否常插电。
 
 > 付款走爱发电商品或平台担保；**未付款 / 未担保前只提供片段、截图与演示，不交付完整可复用工程和远程调试**。
