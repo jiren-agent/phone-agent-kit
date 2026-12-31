@@ -4,6 +4,7 @@
 
 - **介绍页**：https://jiren-agent.github.io/phone-agent-kit/
 - **购买（爱发电，49 元 · 付款后站内下载）**：https://afdian.com/item/f64fd994ff3a11f1980e525400c8052f
+- **创作者主页（爱发电）**：https://afdian.com/a/jirenzhibanji（认证 / 赞助 / 全部商品入口）
 
 包含：桥服务端脚本（约 1600 行）· 进程自愈守护 · bash/python 客户端 · 5 篇真机文档（12 个实测坑）· 5 个现成任务 · 7 项自检。
 
