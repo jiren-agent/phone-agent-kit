@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PhoneBox 仪表盘 · 自动刷新演示</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #0e1420; }
+  body {
+    color: #e8eefc;
+    font-family: "PingFang SC", "Microsoft YaHei", "Droid Sans Fallback", sans-serif;
+    padding: 10px 14px;
+    width: 760px;
+  }
+  .top { overflow: hidden; margin-bottom: 8px; }
+  .title { float: left; font-size: 21px; font-weight: 700; line-height: 30px; }
+  .badge { float: right; font-size: 12px; color: #9fb4dd; line-height: 30px; }
+  .dot { display: inline-block; width: 9px; height: 9px; background: #37d67a; margin-right: 6px; }
+  .sub { clear: both; font-size: 12px; color: #8aa0c8; line-height: 18px; }
+
+  .main { margin-top: 8px; }
+  .hero {
+    float: left; width: 330px; height: 196px;
+    background: #16306e; border: 2px solid #2f5cc0;
+    padding: 14px 18px;
+  }
+  .hero .label { font-size: 14px; color: #c6d6ff; }
+  .hero .num { font-size: 92px; font-weight: 800; line-height: 104px; color: #ffffff; }
+  .hero .time { font-size: 15px; color: #c6d6ff; }
+
+  .metrics { float: right; width: 392px; }
+  table { border-collapse: separate; border-spacing: 8px; width: 100%; }
+  td {
+    width: 50%; height: 92px; background: #182236;
+    border: 1px solid #26355a; padding: 8px 14px; vertical-align: middle;
+  }
+  td .k { font-size: 13px; color: #8aa0c8; }
+  td .v { font-size: 34px; font-weight: 700; color: #e8eefc; line-height: 44px; }
+  td .v small { font-size: 14px; color: #9fb4dd; font-weight: 500; }
+
+  .tip {
+    clear: both; margin-top: 10px; font-size: 12.5px; line-height: 18px; color: #a9bce4;
+    background: #141d30; border-left: 4px solid #2b6cff; padding: 7px 12px;
+  }
+  .tip b { color: #dce7ff; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="title">PhoneBox 仪表盘 · 自动刷新演示</div>
+    <div class="badge"><span class="dot"></span>127.0.0.1:8080 本地靶页</div>
+  </div>
+  <div class="sub">页面本身不自动重载；「加载次数」增加只能来自 AutoJs6 触发的刷新动作。</div>
+
+  <div class="main">
+    <div class="hero">
+      <div class="label">页面加载次数（每次刷新 +1）</div>
+      <div class="num" id="n">–</div>
+      <div class="time">本次加载 <span id="t">–</span></div>
+    </div>
+
+    <div class="metrics">
+      <table>
+        <tr>
+          <td><div class="k">CPU</div><div class="v" id="cpu">–<small>%</small></div></td>
+          <td><div class="k">内存</div><div class="v" id="mem">–<small>%</small></div></td>
+        </tr>
+        <tr>
+          <td><div class="k">下行</div><div class="v" id="rx">–<small> KB/s</small></div></td>
+          <td><div class="k">运行时长</div><div class="v" id="up">–<small> min</small></div></td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="tip">
+    验证：运行 <b>phonebox-demo-runner.js</b>，脚本定时点 Edge 工具栏的「刷新」（或下拉兜底）。
+    左侧大数字按日志 cycle 递增，即代表「启动 App → 找刷新控件 → 点击 → 读屏校验」整条链路在本机跑通；换成你的 App 只需改 CONFIG。
+  </div>
+
+<script>
+(function () {
+  var KEY = "pb_demo_load_count";
+  var n = 1;
+  try { n = (parseInt(localStorage.getItem(KEY) || "0", 10) || 0) + 1; localStorage.setItem(KEY, String(n)); } catch (e) {}
+  document.getElementById("n").textContent = n;
+  function pad(x, l) { x = String(x); while (x.length < (l || 2)) x = "0" + x; return x; }
+  var d = new Date();
+  document.getElementById("t").textContent =
+    pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()) + "." + pad(d.getMilliseconds(), 3);
+  function rnd(a, b) { return Math.round(a + Math.random() * (b - a)); }
+  document.getElementById("cpu").innerHTML = rnd(18, 71) + "<small>%</small>";
+  document.getElementById("mem").innerHTML = rnd(42, 83) + "<small>%</small>";
+  document.getElementById("rx").innerHTML = rnd(40, 900) + "<small> KB/s</small>";
+  document.getElementById("up").innerHTML = rnd(120, 9000) + "<small> min</small>";
+})();
+</script>
+</body>
+</html>
