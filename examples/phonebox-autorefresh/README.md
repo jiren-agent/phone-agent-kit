@@ -12,6 +12,21 @@
 - **不是**：开箱即用的成品。每个 App 的控件文字 / 描述 / 层级都不同，选择器要按你的目标 App 校准；锁屏、Doze 省电、登录态、验证码、风控也因机而异。
 - 脚本只在本机运行，不联网、不上传数据、不碰账号密码；被自动化的 App 自身联网行为与本脚本无关。
 
+## 真机演示证据（2027-01-01 · vivo Y83 / Android 8.1 / Edge）
+
+在真机上验证了「脚本自动找刷新控件 → 点击 → 页面确实重新加载」这条链路。演示目标是手机本地起的仿 PhoneBox 仪表盘页（`demo/dashboard.html`，页面自身**不**自动重载），由 `demo/demo-server.js` 提供服务并对每次页面请求计数；`demo/phonebox-demo-runner.js` 用 AutoJs6 的 `desc("刷新")` 定位 Edge 工具栏刷新按钮并点击，以服务器 `/hits` 命中数作为「页面真的重载了」的主判据，页面左侧大数字仅作辅助回读（Edge 工具栏与网页分属不同无障碍窗口）。
+
+结果（`demo/evidence/phonebox-demo-result.json`、`phonebox-demo-log.txt`）：连续 4 轮，服务端命中 **0→4**，页面加载计数 **1→5**，每轮 `reloaded=true`；另有 79 秒录屏 `demo/evidence/phonebox-demo.mp4`（1520×720 H.264）。
+
+![第 1 次加载，计数 1](demo/evidence/key-count1.jpg)
+
+![4 次自动刷新后，计数 5](demo/evidence/key-count5.jpg)
+
+- 时间戳：第 1 次加载 04:19:34（计数 1）→ 4 次脚本刷新后 04:20:52（计数 5），与 `/hits` 的 4 条命中时间一一对应。
+- 这是**机制验证**：证明在该机型 + 浏览器场景下，AutoJs6 能稳定触发网页重载并可计数、留证；不是对某个具体第三方 App 的成品交付。真实目标 App 的控件选择器、登录态、锁屏与省电策略需按 App 校准（见上方「常见坑」）。
+- 复现：Termux 里 `node demo/demo-server.js` → 同一台手机的浏览器打开 `http://127.0.0.1:8080/dashboard.html` → AutoJs6 运行 `demo/phonebox-demo-runner.js`（约 1 分钟跑完 4 轮即退出，不常驻）。
+- 跟进买家时可直接发的对比图：`demo/evidence/nick-followup-card.jpg`（聚焦计数卡）与 `nick-followup-1to5.jpg`（完整仪表盘）。
+
 ## 3 步跑起来
 
 1. 旧手机安装 AutoJs6（与本脚本同一套无障碍 API），打开 AutoJs6 的无障碍服务。
