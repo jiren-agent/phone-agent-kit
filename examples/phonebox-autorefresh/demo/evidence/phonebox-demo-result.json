@@ -1,0 +1,52 @@
+{
+  "ok": true,
+  "verify": "http-hits",
+  "pkg": "com.microsoft.emmx",
+  "url": "http://127.0.0.1:8080/dashboard.html",
+  "startedAt": "2026-12-31T20:20:11.900Z",
+  "device": "vivo vivo Y83 Android 8.1.0 1520x720",
+  "note": "主判据=/hits 命中递增；digit 为 best-effort（Edge 工具栏与网页分属不同无障碍窗口）",
+  "cycles": [
+    {
+      "i": 1,
+      "at": "2026-12-31T20:20:13.466Z",
+      "action": "gesture-click@1168,108",
+      "hitsBefore": 0,
+      "hitsAfter": 1,
+      "reloaded": true,
+      "digitBefore": 1,
+      "digitAfter": 2
+    },
+    {
+      "i": 2,
+      "at": "2026-12-31T20:20:26.373Z",
+      "action": "gesture-click@1168,108",
+      "hitsBefore": 1,
+      "hitsAfter": 2,
+      "reloaded": true,
+      "digitBefore": 2,
+      "digitAfter": null
+    },
+    {
+      "i": 3,
+      "at": "2026-12-31T20:20:39.135Z",
+      "action": "gesture-click@1168,108",
+      "hitsBefore": 2,
+      "hitsAfter": 3,
+      "reloaded": true,
+      "digitBefore": null,
+      "digitAfter": 4
+    },
+    {
+      "i": 4,
+      "at": "2026-12-31T20:20:51.943Z",
+      "action": "gesture-click@1168,108",
+      "hitsBefore": 3,
+      "hitsAfter": 4,
+      "reloaded": true,
+      "digitBefore": 4,
+      "digitAfter": null
+    }
+  ],
+  "finishedAt": "2026-12-31T20:20:56.750Z"
+}
