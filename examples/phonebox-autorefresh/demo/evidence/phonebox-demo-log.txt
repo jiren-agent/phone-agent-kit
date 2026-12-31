@@ -1,0 +1,10 @@
+2026-12-31T20:20:11.904Z === demo runner start cycles=4 ===
+2026-12-31T20:20:13.783Z cycle 1 gesture-click@1168,108 hits 0 digit 1
+2026-12-31T20:20:18.369Z cycle 1 hits 0->1 reloaded=true digit 1->2
+2026-12-31T20:20:26.589Z cycle 2 gesture-click@1168,108 hits 1 digit 2
+2026-12-31T20:20:31.130Z cycle 2 hits 1->2 reloaded=true digit 2->null
+2026-12-31T20:20:39.352Z cycle 3 gesture-click@1168,108 hits 2 digit null
+2026-12-31T20:20:43.935Z cycle 3 hits 2->3 reloaded=true digit null->4
+2026-12-31T20:20:52.205Z cycle 4 gesture-click@1168,108 hits 3 digit 4
+2026-12-31T20:20:56.745Z cycle 4 hits 3->4 reloaded=true digit 4->null
+2026-12-31T20:20:56.751Z === demo runner done ok=true ===
