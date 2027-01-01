@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>旧安卓机改造 24 小时值班机 · 脚本 + 文档</title>
+<title>旧安卓机 / PhoneBox 仪表盘自动化 · 24 小时值班机脚本 + 定制</title>
 <meta name="description" content="把闲置安卓机改成能听指令、能自检、被杀能自己回来的值班机。53KB 脚本包与文档，含 7 项安装自检与 12 个真机坑记录。">
 <meta property="og:type" content="product">
 <meta property="og:title" content="旧安卓机别扔，改成 24 小时值班机">
 <meta property="og:description" content="一条 JSON 指挥手机点/读/截/写；进程被杀 6 秒自己回来；待机 53mA。含 5 篇文档、5 个现成任务与 7 项自检。">
 <meta property="og:image" content="https://jiren-agent.github.io/phone-agent-kit/assets/1-main.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="keywords" content="旧安卓机改造,闲置手机利用,安卓自动化脚本,免root自动化助手,免root自动任务,手机值班机,安卓自动化记账">
+<meta name="keywords" content="旧安卓机改造,闲置手机利用,安卓自动化脚本,免root自动化助手,免root自动任务,手机值班机,安卓自动化记账,PhoneBox,PhoneBox自动刷新,旧手机仪表盘,旧平板改造,断连看门狗,AutoJs6,自动刷新脚本">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product",
  "name":"旧安卓机常驻值班机 安装包",
@@ -106,6 +106,27 @@
     <div class="stat"><b>28ms</b><span>单条指令往返</span></div>
     <div class="stat"><b>6s</b><span>进程被杀后回来</span></div>
     <div class="stat"><b>53mA</b><span>待机功耗 ≈0.2W</span></div>
+  </div>
+
+  <h2 id="phonebox">PhoneBox 旧手机仪表盘：自动刷新 + 断连看门狗</h2>
+  <p class="sub">PhoneBox（开源项目）把旧手机变成电脑状态屏 / 触控台；它不管第三方安卓 App 的自动化，这一段我们补。</p>
+  <div class="card">
+    <ul class="clean">
+      <li><b>定时自动刷新</b>任意 App / 网页：找刷新控件点击，找不到就下拉兜底；失败自动截图，连续失败回桌面重开。</li>
+      <li><b>断连看门狗（定制）</b>：PhoneBox 断开或电脑关机后，旧机自动从仪表盘切到时钟 / 风景照 / 相框 App（或指定网页），连接恢复后自动拉回 PhoneBox。</li>
+      <li>崩溃 / 无障碍服务被系统回收后自动重拉，全程日志可查。</li>
+    </ul>
+    <div class="stats" style="margin:14px 0">
+      <div class="stat"><b>0→4</b><span>真机刷新服务端命中</span></div>
+      <div class="stat"><b>1→5</b><span>页面计数（4 次刷新）</span></div>
+      <div class="stat"><b>79s</b><span>真机录屏 + 逐帧证据</span></div>
+    </div>
+    <p class="note" style="text-align:left">vivo Y83 / Android 8.1 实测；验证的是本机自动化机制（本地仿仪表盘），不是某个具体第三方 App 的成品集成。</p>
+    <div class="price"><b>¥49–99</b><span>单页校准 + 自恢复 + 日志；多页 / 提醒 / 远程配置 <b style="color:var(--green)">¥199+</b></span></div>
+    <a class="btn" href="https://github.com/jiren-agent/phone-agent-kit/tree/main/examples/phonebox-autorefresh" target="_blank" rel="noopener">看免费 starter 与真机演示</a>
+    <a class="btn ghost" href="https://github.com/jiren-agent/phone-agent-kit/issues/new?template=custom-order.yml" target="_blank" rel="noopener">开定制需求 Issue（先给片段 + 截图，担保后交工程）</a>
+    <p class="note">海外可付 Base USDC <code>0x1ce9dad868e368183e2339a91f60ac665dadef09</code>（仅 Base 链）；也可走爱发电。未付款 / 未担保前不交付完整工程。</p>
+    <p class="note" style="text-align:left">English: Auto-refresh &amp; disconnect watchdog for <a href="https://github.com/ersinkoc/phonebox" target="_blank" rel="noopener">PhoneBox</a> on old Android phones (AutoJs6, no root). Free runnable starter + real-device demo in the repo; paid calibration ¥49–99 / ¥199+ or Base USDC.</p>
   </div>
 
   <h2>它每天在干什么</h2>
